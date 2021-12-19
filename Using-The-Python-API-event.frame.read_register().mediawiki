@@ -9,7 +9,7 @@ Where reg_changed is a Python function.
   def reg_changed(event):
       print(event.regnum)
 
-You can display the register number. But if you want the value, there is a problem. The frame.read_register() function takes a name: x0, s2, d0, etc.
+You can display the register number. But if you want the value, there is a problem. The '''frame.read_register()''' function takes a name: x0, s2, d0, etc.
 
       print("%s" % event.frame.read_register(name))
 
