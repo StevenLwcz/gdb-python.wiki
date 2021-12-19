@@ -1,4 +1,4 @@
-'''aarch64pp.py''' and '''armv8-app.py''' contain a number of new info command to help with assembly programming on ARM. They also contain a number of pretty printers to simplify the display of floating point vectors when you are only interested in using them as scalers.
+'''aarch64pp.py''' and '''armv8-app.py''' contain a number of new info command to help with assembly programming on ARM. They also contain a number of pretty printers to simplify the display of floating point vectors when you are only interested in using them as scalars.
 
 There are a number of ways the python files can be loaded into gdb but the simplest is:
 
@@ -28,11 +28,14 @@ This will also give a summary of the ARM ABI for each set of registers.
  default: info general 0 31
 
 ==arch64==
- info fpcr -- Display the status of the floating point control register (fpcr) register
+ (gdb) help info fpcr
+ Display the status of the floating point control register (fpcr) register
+ RN      Round to nearest (tie zero)
+ RP      Round towards plus infinity (ceil)
+ RM      Round towards minus infinity (floor)
+ RZ      Round towards zero (truncate)
 ==armv8-a==
  info fpscr -- Display the status of the floating point system control register (fpscr) register
-
-
 ==Pretty Printers==
 
 To view the pretty printers
@@ -47,3 +50,46 @@ These will affect display of the D and S registers in aarch64 and D registers in
 
  p /r $d0
 
+==Useful Tui and Gdb Commands==
+
+You can put tui commands you want to run each time in a text file and use -x to load it.
+
+ gdb -q -x a1.gdb -x ../gdb-python/aarch64pp.py a1
+
+ break _start
+ run
+ layout src
+ layout reg
+ tui reg general
+ winheight reg +4
+ winheight src +6
+
+You can use '''(gdb) tui reg reggroup''' to change which set of registers the reg window. 
+
+'''(gdb) focus reg''' will change the focus so you can scroll in the window if needed. 
+
+'''(gdb) focus src''' to switch back to src as desired.
+
+To get the register group
+
+ (gdb) tui reg
+ "tui reg" must be followed by the name of either a register group,
+ or one of 'next' or 'prev'.  Known register groups are:
+ general, float, system, vector, all, save, restore
+or
+ (gdb) maint print reggroup
+
+To display gdb's internal view of registers.
+
+ (gdb) maint print registers
+
+This is useful when using the Python APIs for gdb for accessing register values. Also knowing the internal type can help with writing new pretty printers. You can also find what internal type gdb is using for a register.
+
+ (gdb) whatis $s0
+ type = __gdb_builtin_type_vns
+ (gdb) whatis $d0
+ type = __gdb_builtin_type_vnd
+
+In armv8-a $s0 is float and $d0 is neon-d.
+
+ 
