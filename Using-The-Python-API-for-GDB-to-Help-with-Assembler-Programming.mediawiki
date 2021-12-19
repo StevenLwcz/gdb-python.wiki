@@ -65,6 +65,8 @@ You can put tui commands you want to run each time in a text file and use -x to 
  winheight reg +4
  winheight src +6
 
+This will display a window with registers at the top. Below will be the source from your .s file. This might be more desirable than the default disassembler view you will get. To debug the source like this you need to specify '''as -g ...''' when you compile your assembler.
+
 You can use '''(gdb) tui reg reggroup''' to change which set of registers the reg window. 
 
 '''(gdb) focus reg''' will change the focus so you can scroll in the window if needed. 
@@ -92,9 +94,9 @@ This is useful when using the Python APIs for gdb for accessing register values.
  (gdb) whatis $d0
  type = __gdb_builtin_type_vnd
 
-In armv8-a $s0 is float and $d0 is neon-d.
+In armv8-a $s0 is float and $d0 is neon_d.
 ===Automatic Display Of Registers===
-Gdb's display <expr> command will display the expression after every step. 
+Gdb's display {expr} command will display the expression after every step. 
 
  (gdb) display $x0
 
@@ -105,5 +107,4 @@ You can use gdb's hook mechanism to hook into any command or event to run anothe
  > print $d15
  > end
 
-After each step the above command will be executed. There is also a '''command <num>''' to automatically run commands after that breakpoint has been hit.
- 
+After each step the above command will be executed. There is also a '''command {num}''' to automatically run commands after that breakpoint has been hit.
