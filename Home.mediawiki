@@ -2,7 +2,7 @@
 
 There are a number of ways the python files can be loaded into gdb but the simplest is:
 
-    gdb -x aarch64pp.py [youexe]
+    gdb -x aarch64pp.py <exe>
 
 For full detail on each command in gdb use:
 
@@ -15,10 +15,23 @@ This will also give a summary of the ARM ABI for each set of registers.
  info double -- List double precision floating point registers and values
  info general -- List general registers and values
  info single -- List the single precision floating point registers and values
+
+ (gdb) help info general
+ List general registers and values
+ info general [[start [length]] | [args|callee|temp]] 
+         start: start register (0-30)
+        length: number of registers:
+          args: arguments 0-8 (XR: 8)
+     temporary: 9-18 (IP0: 16, IP1: 17, Platform specific: 18)
+        callee: callee saved 19-29 (FP: 29)
+      link reg: 30
+ default: info general 0 31
+
 ==arch64==
  info fpcr -- Display the status of the floating point control register (fpcr) register
 ==armv8-a==
  info fpscr -- Display the status of the floating point system control register (fpscr) register
+
 
 ==Pretty Printers==
 
