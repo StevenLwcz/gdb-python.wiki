@@ -1,4 +1,4 @@
-Just say you wanted to create run some gdb commands each time you used (gdb) set $reg = value. You can create an event like this in a Python script.
+Just say you wanted to create run some gdb commands each time you used '''(gdb) set $reg = value'''. You can create an event like this in a Python script.
 
  import gdb
   
@@ -19,7 +19,7 @@ How do you go from the number to the name? I used:
 
 to dump gdb's internal view of registers to a file, then used the awk script reg.awk to turn this into a Python list. Now we can do:
 
- regs = ["x0", "x1", "x2", "x3", "x4", ]
+ regs = ["x0", "x1", "x2", "x3", "x4", ...]
 
 
  def reg_changed(event):
@@ -29,6 +29,6 @@ to dump gdb's internal view of registers to a file, then used the awk script reg
  gdb.events.register_changed.connect(reg_changed)
 
 
-On it's own this event is not that useful. But this is a building block for being able to other things in Pyhton with groups of registers and was used for example the info general|single|double commands.
+On its own this event is not that useful. But this is a building block for being able to other things in Python with groups of registers and was used for example in the info general|single|double commands.
 
 A set might be better. I'll probably update my Python scripts to use this at some point.
