@@ -51,6 +51,7 @@ These will affect display of the D and S registers in aarch64 and D registers in
  p /r $d0
 
 ==Useful Tui and Gdb Commands==
+===Tui===
 
 You can put tui commands you want to run each time in a text file and use -x to load it.
 
@@ -70,6 +71,7 @@ You can use '''(gdb) tui reg reggroup''' to change which set of registers the re
 
 '''(gdb) focus src''' to switch back to src as desired.
 
+===Registers===
 To get the register group
 
  (gdb) tui reg
@@ -91,5 +93,17 @@ This is useful when using the Python APIs for gdb for accessing register values.
  type = __gdb_builtin_type_vnd
 
 In armv8-a $s0 is float and $d0 is neon-d.
+===Automatic Display Of Registers===
+Gdb's display <expr> command will display the expression after every step. 
 
+ (gdb) display $x0
+
+You can use gdb's hook mechanism to hook into any command or event to run another set of gdb commands.
+
+ (gdb) define hook-step
+ > info single args
+ > print $d15
+ > end
+
+After each step the above command will be executed. There is also a '''command <num>''' to automatically run commands after that breakpoint has been hit.
  
