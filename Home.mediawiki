@@ -1,0 +1,16 @@
+aarch64pp.py and armv8-app.py contain a number of new info command to help with assembly programming on ARM. They also contain a number of pretty printers to simply the display of floating point vectors when you are only interested in using them as scalers.
+
+From the on line help (help info ...)
+
+==aarch64==
+===info general===
+===info single===
+===info double===
+===info cpsr===
+===info fpsr===
+==armv8-a==
+===info general===
+===info single===
+===info double===
+===info cpsr===
+===info fpscr===
