@@ -1,4 +1,8 @@
-aarch64pp.py and armv8-app.py contain a number of new info command to help with assembly programming on ARM. They also contain a number of pretty printers to simply the display of floating point vectors when you are only interested in using them as scalers.
+'''aarch64pp.py''' and '''armv8-app.py''' contain a number of new info command to help with assembly programming on ARM. They also contain a number of pretty printers to simplify the display of floating point vectors when you are only interested in using them as scalers.
+
+There are a number of ways the python files can be loaded into gdb but the simplest is:
+
+    gdb -x aarch64pp.py [youexe]
 
 For full detail on each command in gdb use:
 
@@ -15,4 +19,18 @@ This will also give a summary of the ARM ABI for each set of registers.
  info fpcr -- Display the status of the floating point control register (fpcr) register
 ==armv8-a==
  info fpscr -- Display the status of the floating point system control register (fpscr) register
+
+==Pretty Printers==
+
+To view the pretty printers
+
+    (gdb) info pretty-printer
+
+ AsmLibrary
+    double_float_registers
+    single_float_registers
+
+These will affect display of the D and S registers in aarch64 and D registers in armv8a. Use the '''/r''' switch to go back to gdb's default view.
+
+ p /r $d0
 
