@@ -1,16 +1,18 @@
 aarch64pp.py and armv8-app.py contain a number of new info command to help with assembly programming on ARM. They also contain a number of pretty printers to simply the display of floating point vectors when you are only interested in using them as scalers.
 
-From the on line help (help info ...)
+For full detail on each command in gdb use:
 
-==aarch64==
-===info general===
-===info single===
-===info double===
-===info cpsr===
-===info fpsr===
+   (gdb) help info cmd
+
+This will also give a summary of the ARM ABI for each set of registers.
+
+==aarch64 and armv8-a==
+ info cpsr -- Display the status of the pstate/cpsr register and condition codes
+ info double -- List double precision floating point registers and values
+ info general -- List general registers and values
+ info single -- List the single precision floating point registers and values
+==arch64==
+ info fpcr -- Display the status of the floating point control register (fpcr) register
 ==armv8-a==
-===info general===
-===info single===
-===info double===
-===info cpsr===
-===info fpscr===
+ info fpscr -- Display the status of the floating point system control register (fpscr) register
+
