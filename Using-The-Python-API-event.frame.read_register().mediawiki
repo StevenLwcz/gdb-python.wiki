@@ -1,0 +1,36 @@
+Just say you wanted to create run some gdb commands each time you used (gdb) set $reg = value. You can create an event like this in a Python script.
+
+ import gdb
+  
+ gdb.events.register_changed_connect(reg_changed)
+ 
+Where reg_changed is a Python function.
+
+  def reg_changed(event):
+      print(event.regnum)
+
+You can display the register number. But if you want the value, there is a problem. The frame.read_register() function takes a name: x0, s2, d0, etc.
+
+      print("%s" % event.frame.read_register(name))
+
+How do you go from the number to the name? I used: 
+
+ (gdb) maint print registers reg.txt
+
+to dump gdb's internal view of registers to a file, then used the awk script reg.awk to turn this into a Python list. Now we can do:
+
+ regs = ["x0", "x1", "x2", "x3", "x4", "x5", "x6", "x7", "x8", "x9"
+ , "x10", "x11", "x12", "x13", "x14", "x15", "x16", "x17", "x18", "x19"
+ , "x20", "x21", "x22", "x23", "x24", "x25", "x26", "x27", "x28", "x29"
+ ...
+ 
+  def reg_changed(event):
+     name = regs[event.regnum]
+     print("%s" % event.frame.read_register(name))     # print register value
+     
+ gdb.events.register_changed.connect(reg_changed)
+
+
+On it's own this event is not that useful. But this is a building block for being able to other things in Pyhton with groups of registers and was used for example the info general|single|double commands.
+
+A set might be better. I'll probably update my Python scripts to use this at some point.
