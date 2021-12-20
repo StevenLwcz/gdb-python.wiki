@@ -30,5 +30,3 @@ to dump gdb's internal view of registers to a file, then used the awk script reg
 
 
 On its own this event is not that useful. But this is a building block for being able to do other things in Python with groups of registers and is used in the info general|single|double commands.
-
-A set might be better. I'll probably update my Python scripts to use this at some point.
