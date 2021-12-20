@@ -1,4 +1,4 @@
-Just say you wanted to create run some gdb commands each time you used '''(gdb) set $reg = value'''. You can create an event like this in a Python script.
+Just say you wanted to run some gdb commands each time you used '''(gdb) set $reg = value'''. You can create an event like this in a Python script.
 
  import gdb
   
@@ -29,6 +29,6 @@ to dump gdb's internal view of registers to a file, then used the awk script reg
  gdb.events.register_changed.connect(reg_changed)
 
 
-On its own this event is not that useful. But this is a building block for being able to other things in Python with groups of registers and was used for example in the info general|single|double commands.
+On its own this event is not that useful. But this is a building block for being able to do other things in Python with groups of registers and is used in the info general|single|double commands.
 
 A set might be better. I'll probably update my Python scripts to use this at some point.
