@@ -8,7 +8,7 @@ For full detail on each command in gdb use:
 
    (gdb) help info cmd
 
-This will also give a summary of the ARM ABI for each set of registers.
+This also gives a summary of the ARM ABI for that set of registers.
 
 ==aarch64 and armv8-a==
  info cpsr -- Display the status of the pstate/cpsr register and condition codes
@@ -27,7 +27,7 @@ This will also give a summary of the ARM ABI for each set of registers.
       link reg: 30
  default: info general 0 31
 
-==arch64==
+==aarch64==
  (gdb) help info fpcr
  Display the status of the floating point control register (fpcr) register
  RN      Round to nearest (tie zero)
