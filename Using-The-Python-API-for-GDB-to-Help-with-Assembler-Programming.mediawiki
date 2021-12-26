@@ -28,14 +28,18 @@ This also gives a summary of the ARM ABI for that set of registers.
  default: info general 0 31
 
 ==aarch64==
+ info fpcr -- Display the status of the floating point control register (fpcr) register
+ info fpsr -- Display the status of the floating point status register (fpsr) register
+
  (gdb) help info fpcr
  Display the status of the floating point control register (fpcr) register
  RN      Round to nearest (tie zero)
  RP      Round towards plus infinity (ceil)
  RM      Round towards minus infinity (floor)
  RZ      Round towards zero (truncate)
+ DZE     Divide by Zero Enabled
 ==armv8-a==
- info fpscr -- Display the status of the floating point system control register (fpscr) register
+ info fpscr -- Display the status of the floating point status control register (fpscr) register
 ==Pretty Printers==
 
 To view the pretty printers
