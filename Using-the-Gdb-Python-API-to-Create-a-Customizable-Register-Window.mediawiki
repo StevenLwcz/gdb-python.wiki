@@ -50,17 +50,13 @@ The last set of registers from before will be restored.
 ==More Tips==
 
 You can use the gdb history to easily recover previous '''regwin''' command and switch between 
-different custom register lists. Add
+different custom register lists. To your .gdbinit file add the following and see the gdb docs for more info.
 
  set history save
 
-to your .gdbinit file. See the docs for more info.
+If when quitting gdb the command prompt no longer display properly try this to restore it.
 
-If when quitting gdb the command prompt no longer display properly try
-
- $ tty sane
-
-to restore it.
+ $ stty sane
 
 ==Future Ideas==
 # (gdb) focus arm64 does not do anything at the moment.
