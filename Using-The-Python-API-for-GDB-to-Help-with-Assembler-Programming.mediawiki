@@ -99,6 +99,12 @@ This is useful when using the Python APIs for gdb for accessing register values.
  type = __gdb_builtin_type_vnd
 
 In armv8-a $s0 is float and $d0 is neon_d.
+
+===Builtin info Commands for Registers===
+ info all-registers -- List of all registers and their contents, for selected stack frame.
+ info float -- Print the status of the floating point unit.
+ info registers, info r -- List of integer registers and their contents, for selected stack frame.
+ info vector -- Print the status of the vector unit.
 ===Automatic Display Of Registers===
 Gdb's display {expr} command will display the expression after every step. 
 
