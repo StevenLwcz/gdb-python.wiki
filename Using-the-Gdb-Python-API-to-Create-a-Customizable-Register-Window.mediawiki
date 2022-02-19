@@ -31,7 +31,7 @@ Then back again to the custom layout
  (gdb) layout myreg
 The last set of registers from before will be restored.
 
-Misc conmand for the Tui interface.
+==Misc conmand for the Tui interface==
  # Info about current layout
  (gdb) info win
 
@@ -41,10 +41,26 @@ Misc conmand for the Tui interface.
  # change window heights
  (gdb) winheight arm64 +4
 
+ # display all layouts
+ (gdb) layout
+
+ # enable/disable Tui
+ (gdb) tui [enable|disable]
+
 ==More Tips==
 
 You can use the gdb history to easily recover previous '''regwin''' command and switch between 
-different custom register lists.
+different custom register lists. Add
+
+ set history save
+
+to your .gdbinit file. See the docs for more info.
+
+If when quitting gdb the command prompt no longer display properly try
+
+ $ tty sane
+
+to restore it.
 
 ==Future Ideas==
 # (gdb) focus arm64 does not do anything at the moment.
