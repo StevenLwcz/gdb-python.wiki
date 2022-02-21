@@ -12,3 +12,7 @@ Coming soon an additional window for vector support.
 
 Todo - link to gdb resources I have found particularly helpful.
 
+I also may branch out to x64 assembler.
+
+I'm also developing my own 'assembler project' in a private repository, so being able to tailor gdb in this way has been enormously helpful. The people behind gdb I feel definitely have passion and vision for this debugger.
+
