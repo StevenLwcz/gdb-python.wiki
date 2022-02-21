@@ -60,6 +60,9 @@ If when quitting gdb the command prompt no longer display properly try this to r
 
 ==Future Ideas==
 # (gdb) focus arm64 does not do anything at the moment.
-# Add support for SIMD vector registers
-# Only tested with x,s and d registers
+# Add separate window for SIMD vector registers
+
+==Known Issues==
+Tui disable messes up gdb. This is because tui.is_valid() is not set to False. I think this might be fixed in a later version of gdb according to the docs. You will probably have to use stty sane if you do tui disable and then quit gdb.
+
 
