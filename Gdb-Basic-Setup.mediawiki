@@ -15,6 +15,8 @@ In your working directory
 
 Make gdb save the command history. Now you can recall commands from previous sessions. The last line turns off the conformation message each time you quit gdb.
 
+Read more from the [https://sourceware.org/gdb/onlinedocs/gdb/index.html Gdb Documentation].
+
 By default gdb won’t load the .gdbinit from the current directory as a security measure. You need to create another .gdbinit in your home directory
 
 ====~/.gdbinit====
@@ -34,3 +36,5 @@ It might be tempting to place lots of commands in your gdbinit file but best pra
  gdb -q myapp -x myapp.gdb
 
 Then you can put your gdb command in a shell script to save typing or recall from the command history each time.
+
+For more information read the [https://sourceware.org/gdb/onlinedocs/gdb/index.html Gdb Documentation].
