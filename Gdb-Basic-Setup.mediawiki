@@ -17,8 +17,6 @@ Make gdb save the command history. Now you can recall commands from previous ses
 
 By default gdb won’t load the .gdbinit from the current directory as a security measure. You need to create another .gdbinit in your home directory
 
-By default gdb won’t load the .gdbinit from the current directory as a security measure. You need to create another .gdbinit in your home directory
-
 ~/.gdbinit
 
  add-auto-load-safe-path /home/[user]/[directory]/.gdbinit
