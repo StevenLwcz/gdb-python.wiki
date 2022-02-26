@@ -22,3 +22,11 @@ By default gdb won’t load the .gdbinit from the current directory as a securit
  add-auto-load-safe-path /home/[user]/[directory]/.gdbinit
 
 Allow gdb to auto load your .gdbinit file.
+
+It might be tempting to place lots of commands in your gdbinit file but best practice is to place them in a text file and load them using gdb -x.
+
+app.gdb:
+
+  b main
+  run
+  layout src
