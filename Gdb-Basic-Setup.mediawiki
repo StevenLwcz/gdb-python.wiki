@@ -1,4 +1,4 @@
-Using GDB can be made more productive by the setup of three little config files.
+Using GDB can be made more productive by the setup of some little config files.
 
 ====~/.inputrc====
 
@@ -38,3 +38,11 @@ It might be tempting to place lots of commands in your gdbinit file but best pra
 Then you can put your gdb command in a shell script to save typing or recall from the command history each time.
 
 For more information read the [https://sourceware.org/gdb/onlinedocs/gdb/index.html Gdb Documentation].
+
+====.gitignore====
+If you are using git then a .gitignore in your repository directory with these files will be handy.
+
+ .gdb_history
+ __pycache__
+ *.swp
+
