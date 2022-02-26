@@ -1,6 +1,6 @@
 Using GDB can be made more productive by the setup of three little config files.
 
-~/.inputrc
+====~/.inputrc====
 
  set editing-mode vi
 
@@ -8,7 +8,7 @@ Gdb uses the readline library for the command window and now you can edit gdb co
 
 In your working directory 
 
-.gdbinit
+====.gdbinit====
 
  set history save
  set confirm off
@@ -17,7 +17,7 @@ Make gdb save the command history. Now you can recall commands from previous ses
 
 By default gdb won’t load the .gdbinit from the current directory as a security measure. You need to create another .gdbinit in your home directory
 
-~/.gdbinit
+====~/.gdbinit====
 
  add-auto-load-safe-path /home/[user]/[directory]/.gdbinit
 
@@ -25,8 +25,12 @@ Allow gdb to auto load your .gdbinit file.
 
 It might be tempting to place lots of commands in your gdbinit file but best practice is to place them in a text file and load them using gdb -x.
 
-app.gdb:
+====myapp.gdb====
 
   b main
   run
   layout src
+
+ gdb -q myapp -x myapp.gdb
+
+Then you can put your gdb command in a shell script to save typing or recall from the command history each time.
