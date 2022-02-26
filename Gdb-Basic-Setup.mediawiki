@@ -15,8 +15,6 @@ In your working directory
 
 Make gdb save the command history. Now you can recall commands from previous sessions. The last line turns off the conformation message each time you quit gdb.
 
-Read more from the [https://sourceware.org/gdb/onlinedocs/gdb/index.html Gdb Documentation].
-
 By default gdb won’t load the .gdbinit from the current directory as a security measure. You need to create another .gdbinit in your home directory
 
 ====~/.gdbinit====
@@ -40,7 +38,7 @@ Then you can put your gdb command in a shell script to save typing or recall fro
 For more information read the [https://sourceware.org/gdb/onlinedocs/gdb/index.html Gdb Documentation].
 
 ====.gitignore====
-If you are using git then a .gitignore in your repository directory with these files will be handy.
+If you are using git then a .gitignore in your repository directory with these files will be handy. The main one to stop git tracking your gdb history file.
 
  .gdb_history
  __pycache__
