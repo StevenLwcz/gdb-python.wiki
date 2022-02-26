@@ -21,7 +21,7 @@ By default gdb won’t load the .gdbinit from the current directory as a securit
 
  add-auto-load-safe-path /home/[user]/[directory]/.gdbinit
 
-Allow gdb to auto load your .gdbinit file.
+Allow gdb to auto load your .gdbinit file. You probably want to check any .gdbinit file you download from a repository first. I'm sure everything on Hit Hub is good. But better safe than sorry. To be honest I'm not sure what issues to look out for. Some research needed.
 
 It might be tempting to place lots of commands in your gdbinit file but best practice is to place them in a text file and load them using gdb -x.
 
