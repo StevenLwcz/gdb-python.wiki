@@ -1,0 +1,26 @@
+Using GDB can be made more productive by the setup of three little config files.
+
+~/.inputrc
+
+ set editing-mode vi
+
+Gdb uses the readline library for the command window and now you can edit gdb command like you do on the shell, including searching the history.
+
+In your working directory 
+
+.gdbinit
+
+ set history save
+ set confirm off
+
+Make gdb save the command history. Now you can recall commands from previous sessions. The last line turns off the conformation message each time you quit gdb.
+
+By default gdb won’t load the .gdbinit from the current directory as a security measure. You need to create another .gdbinit in your home directory
+
+By default gdb won’t load the .gdbinit from the current directory as a security measure. You need to create another .gdbinit in your home directory
+
+~/.gdbinit
+
+ add-auto-load-safe-path /home/[user]/[directory]/.gdbinit
+
+Allow gdb to auto load your .gdbinit file.
