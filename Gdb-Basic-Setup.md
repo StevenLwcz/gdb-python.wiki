@@ -20,10 +20,10 @@ By default gdb won’t load the .gdbinit from the current directory as a securit
 ```
  add-auto-load-safe-path /home/[user]/[directory]/.gdbinit
 ```
-Allow gdb to auto load your .gdbinit file. You probably want to check any .gdbinit file you download from a repository first. I'm sure everything on Hit Hub is good. But better safe than sorry. To be honest I'm not sure what issues to look out for. Some research needed.
+This allows gdb to auto load your .gdbinit file. You probably want to check any .gdbinit file you download from a repository first. I'm sure everything on GitHub is good. But better safe than sorry. To be honest I'm not sure what issues to look out for. Some research needed.
 
 #### myapp.gdb
-It might be tempting to place lots of commands in your gdbinit file but best practice is to place them in a text file and load them using `gdb -x myapp.gdb`.
+It might be tempting to place lots of commands in your .gdbinit file but best practice is to place them in a text file and load them using `gdb -x myapp.gdb`.
 
 ```
   b main
@@ -34,7 +34,7 @@ It might be tempting to place lots of commands in your gdbinit file but best pra
 
 Then you can put your gdb command in a shell script to save typing or recall from the command history each time.
 
-For more information read the [Gdb Documentation](https://sourceware.org/gdb/onlinedocs/gdb/index.html).
+With .gdbinit and command files, there are a lot of options in this area. See the [Gdb Documentation](https://sourceware.org/gdb/onlinedocs/gdb/index.html) for more information.
 
 #### .gitignore
 If you are using git then a .gitignore in your repository directory with these files will be handy. The main one to stop git tracking your gdb history file.
