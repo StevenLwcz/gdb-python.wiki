@@ -45,12 +45,15 @@ If you are using git then a .gitignore in your repository directory with these f
 ```
 #### tty gdb command
 While debugging C `printf()` pretty much always start messing up your gdb session and you have to do `(gdb) refresh` a lot. 
-Adding this to your gdb command file:
+Adding this to your gdb command file or just doing it in a gdb command prompt
 ```
 tty /dev/pts/1
 ```
-will direct such things to a different terminal. Just ` $ tty` to find out what that terminal is and use in the tty command.
+will direct such things to a different terminal. Use ` $ tty` to find out what that terminal is and use in the tty command.
 ```
  $ tty
  /dev/pts/1
+```
+```
+(gdb) tty /dev/pts/1
 ```
