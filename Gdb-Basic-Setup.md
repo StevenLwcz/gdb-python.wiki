@@ -26,9 +26,9 @@ This allows gdb to auto load your .gdbinit file. You probably want to check any 
 It might be tempting to place lots of commands in your .gdbinit file but best practice is to place them in a text file and load them using `gdb -x myapp.gdb`.
 
 ```
-  b main
-  run
-  layout src
+ b main
+ run
+ layout src
 ```
 `gdb -q myapp -x myapp.gdb`
 
@@ -39,9 +39,9 @@ With .gdbinit and command files, there are a lot of options in this area. See th
 #### .gitignore
 If you are using git then a .gitignore in your repository directory with these files will be handy. The main one to stop git tracking your gdb history file.
 ```
- .gdb_history
- __pycache__
- *.swp
+.gdb_history
+__pycache__
+*.swp
 ```
 #### tty gdb command
 While debugging C `printf()` pretty much always start messing up your gdb session and you have to do `(gdb) refresh` a lot. 
@@ -51,8 +51,8 @@ tty /dev/pts/1
 ```
 will direct such things to a different terminal. Use ` $ tty` to find out what that terminal is and use in the tty command.
 ```
- $ tty
- /dev/pts/1
+$ tty
+/dev/pts/1
 ```
 ```
 (gdb) tty /dev/pts/1
@@ -60,6 +60,6 @@ will direct such things to a different terminal. Use ` $ tty` to find out what t
 #### Autoload of files in current directory
 For an executable in your directory called *myapp^ gdb will autoload a gdb command file called *myapp-gdb.gdb* and a python file called *myapp-gdb.py*.
 
-You need to add the directory to your home *.gdbinit* file. If you don't gdb will give you a message about the various options to enable autoload of the files.
+You need to add the directory to your home *.gdbinit* file. If you don't gdb will give you a message about the various options to enable autoloading of these files.
 
     add-auto-load-safe-path /home/[user]/[directory]/
