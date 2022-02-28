@@ -57,9 +57,9 @@ $ tty
 ```
 (gdb) tty /dev/pts/1
 ```
-#### Autoload of files in current directory
-For an executable in your directory called *myapp^ gdb will autoload a gdb command file called *myapp-gdb.gdb* and a python file called *myapp-gdb.py*.
+#### Auto-load Files in Current Directory
+For an executable in your directory called *myapp*, gdb will autoload a gdb command file *myapp-gdb.gdb* and a python file *myapp-gdb.py*.
 
-You need to add the directory to your home *.gdbinit* file. If you don't gdb will give you a message about the various options to enable autoloading of these files.
+You need to add the directory to your home *.gdbinit* file. Otherwise gdb will give you a message about the various options to enable auto-loading of these files.
 
     add-auto-load-safe-path /home/[user]/[directory]/
