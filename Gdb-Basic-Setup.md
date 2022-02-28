@@ -10,15 +10,15 @@ Gdb uses the readline library for the command window and now you can edit gdb co
 
 Add this file to your working directory and populate with
 ```
- set history save
- set confirm off
+set history save
+set confirm off
 ```
 This makes gdb save the command history. Now you can recall commands from previous sessions. The last line turns off the conformation message each time you quit gdb.
 
 #### ~/.gdbinit
 By default gdb won’t load the .gdbinit from the current directory as a security measure. You need to create another .gdbinit in your home directory
 ```
- add-auto-load-safe-path /home/[user]/[directory]/.gdbinit
+add-auto-load-safe-path /home/[user]/[directory]/.gdbinit
 ```
 This allows gdb to auto load your .gdbinit file. You probably want to check any .gdbinit file you download from a repository first. I'm sure everything on GitHub is good. But better safe than sorry. To be honest I'm not sure what issues to look out for. Some research needed.
 
@@ -57,3 +57,9 @@ will direct such things to a different terminal. Use ` $ tty` to find out what t
 ```
 (gdb) tty /dev/pts/1
 ```
+#### Autoload of files in current directory
+For an executable in your directory called *myapp^ gdb will autoload a gdb command file called *myapp-gdb.gdb* and a python file called *myapp-gdb.py*.
+
+You need to add the directory to your home *.gdbinit* file. If you don't gdb will give you a message about the various options to enable autoload of the files.
+
+    add-auto-load-safe-path /home/[user]/[directory]/
