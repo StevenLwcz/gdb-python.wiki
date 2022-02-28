@@ -1,0 +1,56 @@
+Using GDB can be made more productive by the setup of some little config files.
+
+#### ~/.inputrc
+
+`set editing-mode vi`
+
+Gdb uses the readline library for the command window and now you can edit gdb command like you do on the shell, including searching the history. 
+
+#### .gdbinit
+
+Add this file to your working directory and populate with
+```
+ set history save
+ set confirm off
+```
+This makes gdb save the command history. Now you can recall commands from previous sessions. The last line turns off the conformation message each time you quit gdb.
+
+#### ~/.gdbinit
+By default gdb won’t load the .gdbinit from the current directory as a security measure. You need to create another .gdbinit in your home directory
+```
+ add-auto-load-safe-path /home/[user]/[directory]/.gdbinit
+```
+Allow gdb to auto load your .gdbinit file. You probably want to check any .gdbinit file you download from a repository first. I'm sure everything on Hit Hub is good. But better safe than sorry. To be honest I'm not sure what issues to look out for. Some research needed.
+
+#### myapp.gdb
+It might be tempting to place lots of commands in your gdbinit file but best practice is to place them in a text file and load them using `gdb -x myapp.gdb`.
+
+```
+  b main
+  run
+  layout src
+```
+`gdb -q myapp -x myapp.gdb`
+
+Then you can put your gdb command in a shell script to save typing or recall from the command history each time.
+
+For more information read the [Gdb Documentation](https://sourceware.org/gdb/onlinedocs/gdb/index.html).
+
+#### .gitignore
+If you are using git then a .gitignore in your repository directory with these files will be handy. The main one to stop git tracking your gdb history file.
+```
+ .gdb_history
+ __pycache__
+ *.swp
+```
+#### tty gdb command
+While debugging C `printf()` pretty much always start messing up your gdb session and you have to do `(gdb) refresh` a lot. 
+Adding this to your gdb command file:
+```
+tty /dev/pts/1
+```
+will direct such things to a different terminal. Just ` $ tty` to find out what that terminal is and use in the tty command.
+```
+ $ tty
+ /dev/pts/1
+```
