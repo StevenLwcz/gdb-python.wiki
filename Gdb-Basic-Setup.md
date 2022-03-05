@@ -4,7 +4,7 @@ Using GDB can be made more productive by the setup of some little config files.
 
 `set editing-mode vi`
 
-Gdb uses the readline library for the command window and now you can edit gdb command like you do on the shell, including searching the history. 
+Now you can edit gdb command like you do on the shell, including searching the history. See [command line editing](https://flylib.com/books/en/4.466.1.56/1/) for more information.
 
 #### .gdbinit
 
