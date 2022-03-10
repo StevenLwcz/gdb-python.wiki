@@ -5,11 +5,12 @@ There are many ways to print variables in GDB.
     {gdb) print variable
     (gdb) printf format-string variable
 
-See the inbuilt documentation for more information.
+See the inbuilt documentation for more information. Info on /FMT is in the help for the x command.
 
     (gdb) help print
     (gdb) help printf
     (gdb) help data  
+    (gdb) help x
 
 ## Automatically
 #### Display a Variable After Each Step
