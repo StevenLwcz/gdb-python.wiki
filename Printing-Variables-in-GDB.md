@@ -5,18 +5,19 @@ There are many ways to print variables in GDB.
     {gdb) print variable
     (gdb) printf format-string variable
 
-Check the inbuilt help
+See the inbuilt documentation for more information.
 
     (gdb) help print
     (gdb) help printf
     (gdb) help data  
 
 ## Automatically
-#### To display a variable after each step:
+#### Display a Variable After Each Step
 
-    (gdb) display variable
+    (gdb) display variable-1
+    (gdb) display variable-2
 
-#### Using breakpoint hooks. 
+#### Using Breakpoint Hooks. 
 The `(gdb) command` allows you to execute any set of GDB commands once a break point has been hit. [num] is the gdb breakpoint number it allocates when a breakpoint is set.
 
     (gdb) command [num]
@@ -27,7 +28,7 @@ Display all break point information:
 
     (gdb) info break
 
-#### After a specified gdb command has been executed 
+#### After a Specified Gdb Command Has Been Executed 
 
 For example after each step (similar to display but you can add other gdb command)
 
@@ -37,7 +38,7 @@ For example after each step (similar to display but you can add other gdb comman
     (gdb) info locals
     (gdb) end
 
-#### Add a hook to any gdb command by
+#### Add a Hook to Any Gdb Command
 
     (gdb) define hook-[gdb-command]
 
