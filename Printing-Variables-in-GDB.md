@@ -24,7 +24,7 @@ Help for /FMT is here.
 
     (gdb) help display
 
-#### Using Breakpoint Hooks. 
+#### Using Breakpoint Hooks
 The `(gdb) command` allows you to execute any set of GDB commands once a break point has been hit. [num] is the gdb breakpoint number it allocates when a breakpoint is set.
 
     (gdb) command [num]
@@ -41,7 +41,7 @@ Display all break point information:
 
     (gdb) define hook-[gdb-command]
 
-For example after each step (similar to display but you can add other gdb command)
+For example after each step (similar to display but you can add other gdb commands).
 
     (gdb) define hook-step
     (gdb) print /x variable
