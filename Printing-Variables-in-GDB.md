@@ -17,6 +17,8 @@ See the inbuilt documentation for more information.
     (gdb) display variable-1
     (gdb) display variable-2
 
+    (gdb) help display
+
 #### Using Breakpoint Hooks. 
 The `(gdb) command` allows you to execute any set of GDB commands once a break point has been hit. [num] is the gdb breakpoint number it allocates when a breakpoint is set.
 
@@ -24,11 +26,15 @@ The `(gdb) command` allows you to execute any set of GDB commands once a break p
     (gdb) print variable
     (gdb) end
 
+    (gdb) help command
+
 Display all break point information:
 
     (gdb) info break
 
 #### After a Specified Gdb Command Has Been Executed 
+
+    (gdb) define hook-[gdb-command]
 
 For example after each step (similar to display but you can add other gdb command)
 
@@ -38,9 +44,7 @@ For example after each step (similar to display but you can add other gdb comman
     (gdb) info locals
     (gdb) end
 
-#### Add a Hook to Any Gdb Command
-
-    (gdb) define hook-[gdb-command]
+    (gdb) help define
 
 ## Info Commands
 Print out groups of variables.
