@@ -6,12 +6,14 @@ There are many ways to print variables in GDB.
     {gdb) print /FMT variable
     (gdb) printf format-string variable
 
-See the inbuilt documentation for more information. 
+See the inbuilt documentation for more information.
+
     (gdb) help print
     (gdb) help printf
     (gdb) help data  
 
 Help for /FMT is here.
+
     (gdb) help x
 
 ## Automatically
