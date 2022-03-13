@@ -61,6 +61,48 @@ Print out groups of variables.
     (gdb) help info
     (gdb) help info variables
 
+## Python Scripts
+`(gdb) info locals` displays the current block and all parent blocks. If you want a bit of finesse.
+#### Current block
+
+**block.py**
+
+```python
+frame = gdb.selected_frame()
+block = frame.block()
+for symbol in block:
+    if symbol.is_variable:
+        var = frame.read_var(symbol)
+        print(str(symbol.type), symbol.name, var)
+```
+``` (gdb) so block.py```
+
+#### Static variables
+`(gdb) info variables` displays all static items more than just in the program. If you just want the ones in your program:
+
+```python
+frame = gdb.selected_frame()
+block = frame.block().static_block
+for symbol in block:
+    if symbol.is_variable:
+        var = frame.read_var(symbol)
+        print(str(symbol.type), symbol.name, var)
+```
+```(gdb) so static.py```
+
+#### Global Variables
+Ditto with globals.
+```
+frame = gdb.selected_frame()
+block = frame.block().global_block
+for symbol in block:
+    if symbol.is_variable:
+        var = frame.read_var(symbol)
+        print(str(symbol.type), symbol.name, var)
+```
+```(gdb) so global.py```
+
+## Docs
 Check out the [Gdb documentation](https://sourceware.org/gdb/onlinedocs/gdb/Data.html#Data) for more information.
 
 
