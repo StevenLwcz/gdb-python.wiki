@@ -1,15 +1,15 @@
 GDB 10.0 introduced a Python API to allow you to create your own custom 
 [Tui Windows in Python](https://sourceware.org/gdb/onlinedocs/gdb/TUI-Windows-In-Python.html).
 
-I've created a custom `register` Tui Window and **register** GDB command, that allows you to display a custom list of general, single or double float registers. This allows you to focus only on a small set of registers while debugging a piece of assembler.
+I've created a custom `register` Tui Window and `register` GDB command, that allows you to display a custom list of general, single or double float registers. This allows you to focus only on a small set of registers while debugging a piece of assembler.
 
 It will also highlight any changed values since the previous step. You can also toggle the display of specific registers in hex for a more compact display. The Python program [general.py](https://github.com/StevenLwcz/gdb-python/blob/main/general.py) works for both AArch64 and Armv8-a. The window is also scrollable.
 
 ### Using `register` and Enabling the `register` Custom Window
 
-Best set up is to create a gdb command file.
+Best set up is to create a GDB command file.
 
-**a1.gdb**
+**a1-gdb.gdb** auto load GDB command file
 
     # include the Python script
     so general.py
@@ -25,12 +25,12 @@ Best set up is to create a gdb command file.
     reg hex on x5 - x10
 
 ```shell
- $ gdb ./a1 -x a1.gdb
+ $ gdb -q a1
 ```
 
 ### GDB Commands for Tui Control
 
-You can still change the layout in GDB. 
+You can still change the layout in GDB.
  
     (gdb) layout reg
 
@@ -52,7 +52,7 @@ Info about current layout
     (gdb) info win
 
 Get focus on a particular window
-    
+
     (gdb) focus [name]
 
 Change window heights
@@ -60,7 +60,6 @@ Change window heights
     (gdb) wh register +4
 
 Display all layouts
- 
     (gdb) layout
 
 Enable/disable Tui
@@ -83,7 +82,12 @@ If when quitting GDB the command prompt no longer display properly try this to r
 ### Known Issues
 Tui disable messes up GDB. This is because tui.is_valid() is not set to False. I think this might be fixed in a later version of GDB according to the docs. You will probably have to use `$ stty sane` if you do `(gdb) tui disable` and then quit GDB.
 
-=== Other
+### Other
+
+general.py is a rewrite of aarch64pp.py and armv8app.py, which had a lot of code duplication and unwieldy code when building up the register view.
+General.py creates classes for each register type which allows each class to deal with the specific `gdb.Value` object returned by `read_register()`
+which mean the main code to build up the register view no longer has to worry to much about what kind of register it is.
+
 
 
 
