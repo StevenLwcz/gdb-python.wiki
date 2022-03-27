@@ -60,6 +60,7 @@ Change window heights
     (gdb) wh register +4
 
 Display all layouts
+
     (gdb) layout
 
 Enable/disable Tui
@@ -68,10 +69,10 @@ Enable/disable Tui
 
 ### More Tips
 
-You can use the gdb history to easily recover previous 'register' commands and switch between 
+You can use the GDB history to easily recover previous 'register' commands and switch between 
 different custom register lists. To your .gdbinit file add the following and see the gdb docs for more info.
 
- set history save
+    set history save
 
 If when quitting GDB the command prompt no longer display properly try this to restore it.
 
@@ -84,9 +85,13 @@ Tui disable messes up GDB. This is because tui.is_valid() is not set to False. I
 
 ### Other
 
-general.py is a rewrite of aarch64pp.py and armv8app.py, which had a lot of code duplication and unwieldy code when building up the register view.
-General.py creates classes for each register type which allows each class to deal with the specific `gdb.Value` object returned by `read_register()`
+[general.py](https://github.com/StevenLwcz/gdb-python/blob/main/general.py) is a rewrite of 
+[aarch64pp.py](https://github.com/StevenLwcz/gdb-python/blob/main/aarch64pp.py) and 
+[armv8-app.py](https://github.com/StevenLwcz/gdb-python/blob/main/armv8-a.py), which had a lot of code duplication and unwieldy code when building up the register view.
+[general.py](https://github.com/StevenLwcz/gdb-python/blob/main/general.py) creates classes for each register type which allows each class to deal with the specific `gdb.Value` object returned by `read_register()`
 which mean the main code to build up the register view no longer has to worry to much about what kind of register it is.
+
+
 
 
 
