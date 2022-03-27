@@ -1,7 +1,7 @@
 GDB 10.0 introduced a Python API to allow you to create your own custom 
 [Tui Windows in Python](https://sourceware.org/gdb/onlinedocs/gdb/TUI-Windows-In-Python.html).
 
-I've created a custom `register` Tui Window and `register` GDB command, that allows you to display a custom list of general, single or double float registers. This allows you to focus only on a small set of registers while debugging a piece of assembler.
+I've created a `register` Tui Window and `register` GDB command, that allows you to display a custom list of general, single or double float registers. This allows you to focus only on a small set of registers while debugging a piece of assembler.
 
 It will also highlight any changed values since the previous step. You can also toggle the display of specific registers in hex for a more compact display. The Python program [general.py](https://github.com/StevenLwcz/gdb-python/blob/main/general.py) works for both AArch64 and Armv8-a. The window is also scrollable.
 
