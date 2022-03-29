@@ -8,9 +8,9 @@ I'm particularly pleased about the general register [general.py](https://github.
 
 Especially helpful in AArch64 where the default TUI register windows *general* and *vector* are quite full. So now you can tailor the register windows to just the handful of registers you need to be focused on.
 
-[infogsd.py](https://github.com/StevenLwcz/gdb-python/blob/main/infogsd.py) give improved info commands for general, single, double and vector registers allowing a small range to be specified in the required format.
+[infogsd.py](https://github.com/StevenLwcz/gdb-python/blob/main/infogsd.py) gives improved info commands for general, single, double and vector registers allowing a small range to be specified in the required format.
 
-The above are a rewrite of *aarch64pp.py* and *armv8-app.py* because they just contain a lot of duplication making things even more difficult when adding new features.
+The above are an improvement on and a rewrite of *aarch64pp.py* and *armv8-app.py*. They contain a lot of duplication making things more difficult when adding new features.
 
 I've started learning some x64 assembler and perhaps x64 versions will come soon.
 
