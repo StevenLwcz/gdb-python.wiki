@@ -1,4 +1,4 @@
-Welcome to the gdb-python wiki!
+**Welcome to the gdb-python wiki!**
 
 GDB added a [Python API](https://sourceware.org/gdb/onlinedocs/gdb/Python-API.html) to allow you to access GDB internals in a programmable way. I've been using this to help improve the experience when debugging ARM assembler.
 
@@ -8,11 +8,13 @@ I'm particularly pleased about the general register [general.py](https://github.
 
 Especially helpful in AArch64 where the default TUI register windows *general* and *vector* are quite full. So now you can tailor the register windows to just the handful of registers you need to be focused on.
 
-I had this aim with the *info general/single/double* commands but with the TUI windows I think this has been superseded. However the info version just may still useful for a quick ad hoc display of registers not in the main view. They also provide info about the Arm ABI so a handy near by reference. Plus in any project you have to start small and slowly work your way up.
+[infogsd.py](https://github.com/StevenLwcz/gdb-python/blob/main/infogsd.py) give improved info commands for general, single, double and vector registers allowing a small range to be specified in the required format.
 
-I rewrote *aarch64pp.py* and *armv8-app.py* into *general.py* because they just contained a lot of duplication and when adding new features like window scrolling I was just going to duplicate even more code. So the TUI side now resides in *general.py*. I may create a consolidated version for the info commands which will work with both architectures.
+The above are a rewrite of *aarch64pp.py* and *armv8-app.py* because they just contain a lot of duplication making things even more difficult when adding new features.
 
-I also may branch out to x64 assembler.
+I've started learning some x64 assembler and perhaps x64 versions will come soon.
 
-I'm also developing my own 'assembler project' in a private repository, so being able to tailor GDB in this way has been enormously helpful. The people behind GDB I feel definitely have passion and vision for this debugger.
+I'm also developing my own armv8-a/aarch64 'assembler project' in a private repository, so being able to tailor GDB in this way has been enormously helpful. The people behind GDB I feel definitely have passion and vision for this debugger.
+
+Check the wiki pages at the side for more information.
 
