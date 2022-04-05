@@ -40,7 +40,7 @@ Best set up is to create a GDB command file.
     OPT: del register-list
         clear - clear all registers from the window
     Ranges can be specified with -:
-    register x0 x10 - x15 s0 s4 - s6 d5 - d9 w0 x10 - x15
+    register x0 x10 - x15 s0 s4 - s6 d5 - d9 w0 x10 - w15
     Special registers: lr, pc, sp, cpsr, fpsr, fpcr
 
 ### GDB Commands for Tui Control
