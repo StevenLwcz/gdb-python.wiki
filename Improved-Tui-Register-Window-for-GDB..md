@@ -3,7 +3,7 @@ GDB 10.0 introduced a Python API to allow you to create your own custom
 
 I've created a `register` Tui Window and `register` GDB command, that allows you to display a custom list of general, single, double float, Bn, Hn, and Vm registers. This allows you to focus only on a small set of registers while debugging a piece of assembler. You can toggle individual registers to display in hex, signed, unsigned or float format.
 
-It will also highlight any changed values since the previous step. The Python program [general.py](https://github.com/StevenLwcz/gdb-python/blob/main/general.py) works for both AArch64 and Armv8-a. The window is also scrollable.
+It also highlights any changed values since the previous step. The Python program [general.py](https://github.com/StevenLwcz/gdb-python/blob/main/general.py) works for both AArch64 and Armv8-a. The window is also scrollable.
 
 ### Using `register` and Enabling the `register` Custom Window
 
