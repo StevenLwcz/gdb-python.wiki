@@ -1,9 +1,9 @@
 GDB 10.0 introduced a Python API to allow you to create your own custom 
 [Tui Windows in Python](https://sourceware.org/gdb/onlinedocs/gdb/TUI-Windows-In-Python.html).
 
-I've created a `register` Tui Window and `register` GDB command, that allows you to display a custom list of general, single or double float registers. This allows you to focus only on a small set of registers while debugging a piece of assembler.
+I've created a `register` Tui Window and `register` GDB command, that allows you to display a custom list of general, single, double float, Bn, Hn, and Vm registers. This allows you to focus only on a small set of registers while debugging a piece of assembler. You can toggle individual registers to display in hex, signed, unsigned or float format.
 
-It will also highlight any changed values since the previous step. You can also toggle the display of specific registers in hex for a more compact display. The Python program [general.py](https://github.com/StevenLwcz/gdb-python/blob/main/general.py) works for both AArch64 and Armv8-a. The window is also scrollable.
+It will also highlight any changed values since the previous step. The Python program [general.py](https://github.com/StevenLwcz/gdb-python/blob/main/general.py) works for both AArch64 and Armv8-a. The window is also scrollable.
 
 ### Using `register` and Enabling the `register` Custom Window
 
@@ -27,6 +27,18 @@ Best set up is to create a GDB command file.
 ```shell
  $ gdb -q a1
 ```
+
+### The Register Command
+
+    (gdb) help reg
+    Add registers to the custom TUI Window register.
+    register OPT|/FMT register-list
+    /FMT: x: hex, z: zero pad hex, s: signed, u: unsigned, f: float
+    OPT: del register-list
+        clear - clear all registers from the window
+    Ranges can be specified with -:
+    register x0 x10 - x15 s0 s4 - s6 d5 - d9 w0 x10 - x15
+    Special registers: lr, pc, sp, cpsr, fpsr, fpcr
 
 ### GDB Commands for Tui Control
 
