@@ -1,9 +1,12 @@
 GDB 10.0 introduced a Python API to allow you to create your own custom 
 [Tui Windows in Python](https://sourceware.org/gdb/onlinedocs/gdb/TUI-Windows-In-Python.html).
 
-I've created a `register` Tui Window and `register` GDB command, that allows you to display a custom list of general, single, double float, Bn, Hn, and Vm registers. This allows you to focus only on a small set of registers while debugging a piece of assembler. You can toggle individual registers to display in hex, signed, unsigned or float format.
+I've created a `register` Tui Window and `register` GDB command, that allows you to display a custom list of general, single, double and vector registers. This allows you to focus only on a small set of registers while debugging a piece of assembler. You can toggle individual registers to display in hex, signed, unsigned or float format.
 
-It also highlights any changed values since the previous step. The Python program [general.py](https://github.com/StevenLwcz/gdb-python/blob/main/general.py) works for both AArch64 and Armv8-a. The window is also scrollable.
+    Armv8a: r, s, d and q
+    AArch64: x, w, s, d, v, b, h, q
+
+It also highlights any changed values since the previous step. The window is also scrollable. The Python program [general.py](https://github.com/StevenLwcz/gdb-python/blob/main/general.py) works for both AArch64 and Armv8-a.
 
 ### Using `register` and Enabling the `register` Custom Window
 
@@ -96,6 +99,8 @@ If when quitting GDB the command prompt no longer display properly try this to r
 Tui disable messes up GDB. This is because tui.is_valid() is not set to False. I think this might be fixed in a later version of GDB according to the docs. You will probably have to use `$ stty sane` if you do `(gdb) tui disable` and then quit GDB.
 
 ### Other
+
+For better display of vector registers see [vector.py](https://github.com/StevenLwcz/gdb-python/blob/main/vector.py)
 
 [general.py](https://github.com/StevenLwcz/gdb-python/blob/main/general.py) is a rewrite of 
 [aarch64pp.py](https://github.com/StevenLwcz/gdb-python/blob/main/aarch64pp.py) and 
