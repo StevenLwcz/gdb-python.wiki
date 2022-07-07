@@ -32,7 +32,7 @@ It might be tempting to place lots of commands in your .gdbinit file but best pr
 ```
 `gdb -q myapp -x myapp.gdb`
 
-Then you can put your gdb command in a shell script to save typing or recall from the command history each time.
+Then you can put your gdb command in a shell script to save typing or recall from the command history each time. See the end of this wiki to be able to auto load these command files when GDB starts up.
 
 With .gdbinit and command files, there are a lot of options in this area. See the [Gdb Documentation](https://sourceware.org/gdb/onlinedocs/gdb/index.html) for more information.
 
