@@ -63,3 +63,5 @@ For an executable in your directory called *myapp*, gdb will autoload a gdb comm
 You need to add the directory to your home *.gdbinit* file. Otherwise gdb will give you a message about the various options to enable auto-loading of these files.
 
     add-auto-load-safe-path /home/[user]/[directory]/
+
+This is a more advanced technique over using 'gdb -x myapp.gdb' when you are comfortable about the contents of the file being automatically executed every time.
